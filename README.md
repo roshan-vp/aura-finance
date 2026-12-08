@@ -14,7 +14,7 @@ The publishable key is meant to be visible in browser code. Never use a Supabase
 
 ## Supabase setup
 
-1. Run [`supabase/migrations/001_initial_schema.sql`](./supabase/migrations/001_initial_schema.sql) in the Supabase SQL Editor.
+1. Run [`supabase/migrations/001_initial_schema.sql`](./supabase/migrations/001_initial_schema.sql) and [`supabase/migrations/002_liquid_cash.sql`](./supabase/migrations/002_liquid_cash.sql) in the Supabase SQL Editor.
 2. Create your personal user from the Supabase dashboard; AURA does not expose a sign-up flow.
 3. Disable public sign-ups in Supabase Auth settings. Hiding sign-up in the UI is not a substitute for this server-side setting.
 4. Set the Supabase Auth site URL and allowed redirect URLs for local development and your deployed Pages URL. Password recovery redirects to the current app origin.

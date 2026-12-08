@@ -1,12 +1,14 @@
 import "./styles.css";
-import { categoryTotals } from "./analytics.js";
+import { buildMonthlyReport, calculateLiquidCash, categoryTotals } from "./analytics.js";
 import { categories, localBudgetKey, localTransactionsKey, paymentModes } from "./categories.js";
 import {
   createTransaction,
   fetchBudget,
+  fetchLiquidCash,
   fetchTransactions,
   removeTransaction,
-  saveBudget
+  saveBudget,
+  saveLiquidCash
 } from "./data.js";
 import { getMigrationStatus, importLegacyData, readLegacyData } from "./migration.js";
 import { isSupabaseConfigured, supabase } from "./supabase.js";
@@ -19,6 +21,7 @@ const state = {
   transactions: [],
   budget: 50000,
   budgetMonth: "",
+  liquidCash: null,
   mode: "expense",
   activeFilter: "month",
   customMonth: "",
@@ -75,6 +78,7 @@ function showLogin(message = "") {
   state.user = null;
   state.transactions = [];
   state.budgetMonth = "";
+  state.liquidCash = null;
   state.legacy = null;
   $("startupView").hidden = true;
   $("recoveryView").hidden = true;
@@ -211,6 +215,43 @@ function updateBudget(items, details) {
   $("budgetPeriod").textContent = `A gentle guide for ${details.label === "Total" ? "all time" : details.label}`;
 }
 
+function updateLiquidCash(items) {
+  const cash = calculateLiquidCash(state.liquidCash, state.transactions, items);
+  const valueEl = $("liquidCashValue");
+  const deltaEl = $("liquidCashDelta");
+  if (!cash.isSet) {
+    valueEl.textContent = "Not set";
+    valueEl.className = "cash-balance is-unset";
+  } else {
+    const prefix = cash.currentCash < 0 ? "−" : "";
+    valueEl.textContent = `${prefix}${currency.format(Math.abs(cash.currentCash))}`;
+    valueEl.className = `cash-balance${cash.currentCash < 0 ? " is-negative" : ""}`;
+  }
+
+  if (cash.isSet && cash.trackedCashCount > 0 && cash.deltaSinceUpdate !== 0) {
+    const sign = cash.deltaSinceUpdate > 0 ? "+" : "−";
+    deltaEl.textContent = `${sign}${currency.format(Math.abs(cash.deltaSinceUpdate))} via Cash`;
+    deltaEl.className = `cash-delta ${cash.deltaSinceUpdate > 0 ? "positive" : "negative"}`;
+  } else {
+    deltaEl.textContent = "";
+    deltaEl.className = "cash-delta";
+  }
+
+  $("liquidCashFlow").textContent = cash.periodCashCount > 0
+    ? `Cash in: ${currency.format(cash.periodCashIn)} · Cash out: ${currency.format(cash.periodCashOut)}`
+    : "No cash activity in this period";
+
+  if (!cash.isSet) {
+    $("liquidCashUpdated").textContent = "Set cash to start tracking";
+  } else if (cash.updatedAt) {
+    const updatedLabel = formatDate(localDateString(new Date(cash.updatedAt)));
+    const suffix = state.liquidCash?.source === "local" ? " (local)" : "";
+    $("liquidCashUpdated").textContent = `Updated ${updatedLabel}${suffix}`;
+  } else {
+    $("liquidCashUpdated").textContent = "Tracking active";
+  }
+}
+
 function updateDistribution(items) {
   const { total, rows } = categoryTotals(items);
   const bar = $("distributionBar");
@@ -316,6 +357,7 @@ function render() {
   const items = getVisibleTransactions();
   updateSummary(items, details);
   updateBudget(items, details);
+  updateLiquidCash(items);
   updateDistribution(items);
   updateTransactionList(items, details);
   document.querySelectorAll(".filter-btn").forEach((button) => {
@@ -324,6 +366,13 @@ function render() {
     button.setAttribute("aria-pressed", String(active));
   });
   $("monthPicker").value = state.activeFilter === "customMonth" ? state.customMonth : "";
+  const exportMonth = monthForFilter();
+  const [exportYear, exportMonthNumber] = exportMonth.split("-").map(Number);
+  const exportMonthText = new Intl.DateTimeFormat("en-IN", { month: "short", year: "numeric" })
+    .format(new Date(exportYear, exportMonthNumber - 1, 1));
+  $("exportMonthLabel").textContent = `${exportMonthText} report`;
+  $("exportPdf").title = `Export ${exportMonthText} monthly spending as PDF`;
+  $("exportExcel").title = `Export ${exportMonthText} monthly spending as Excel`;
   refreshDisabledState();
 }
 
@@ -404,17 +453,20 @@ async function loadDashboard(user) {
   state.transactions = [];
   state.budgetMonth = "";
   state.budget = 50000;
+  state.liquidCash = null;
 
   try {
     const month = monthForFilter();
-    const [transactions, budget, migration] = await Promise.all([
+    const [transactions, budget, migration, liquidCash] = await Promise.all([
       fetchTransactions(user.id),
       fetchBudget(user.id, month),
-      getMigrationStatus(user.id)
+      getMigrationStatus(user.id),
+      fetchLiquidCash(user.id)
     ]);
     state.transactions = transactions;
     state.budgetMonth = month;
     state.budget = budget ? Number(budget.amount) : 50000;
+    state.liquidCash = liquidCash;
     $("todayText").textContent = formatDate(localDateString(new Date()));
     $("dataLoading").hidden = true;
     $("dashboardContent").hidden = false;
@@ -458,6 +510,10 @@ function refreshDisabledState() {
   if ($("forgotPassword")) $("forgotPassword").disabled = offline || busy;
   if ($("submitBtn")) $("submitBtn").disabled = offline || busy || !state.user;
   if ($("editBudget")) $("editBudget").disabled = offline || busy || !state.user;
+  if ($("editCash")) $("editCash").disabled = offline || busy || !state.user;
+  if ($("adjustCash")) $("adjustCash").disabled = offline || busy || !state.user;
+  if ($("exportPdf")) $("exportPdf").disabled = busy || !state.user;
+  if ($("exportExcel")) $("exportExcel").disabled = busy || !state.user;
   if ($("importData")) $("importData").disabled = offline || busy || Boolean(state.legacy?.invalidCount);
   document.querySelectorAll(".quick-chip").forEach((button) => {
     button.disabled = offline || busy || !state.user;
@@ -655,6 +711,56 @@ async function handleBudgetEdit() {
   }
 }
 
+async function persistLiquidCash(amount, toastMessage) {
+  if (!navigator.onLine || state.busy) return;
+  state.busy = true;
+  refreshDisabledState();
+  try {
+    state.liquidCash = await saveLiquidCash(state.user.id, amount);
+    render();
+    showToast(toastMessage);
+  } catch (error) {
+    await handleDataError(error);
+  } finally {
+    state.busy = false;
+    refreshDisabledState();
+  }
+}
+
+async function handleLiquidCashSet() {
+  const cash = calculateLiquidCash(state.liquidCash, state.transactions);
+  const current = cash.isSet ? String(Math.max(0, cash.currentCash)) : "0";
+  const response = window.prompt("Set your liquid cash in hand (₹):", current);
+  if (response === null) return;
+  const amount = Number(response.trim());
+  if (!Number.isFinite(amount) || amount < 0) {
+    showToast("Enter a cash balance of ₹0 or more.");
+    return;
+  }
+  await persistLiquidCash(amount, "Liquid cash in hand updated.");
+}
+
+async function handleLiquidCashAdjust() {
+  const cash = calculateLiquidCash(state.liquidCash, state.transactions);
+  const current = cash.isSet ? cash.currentCash : 0;
+  const response = window.prompt(
+    `Add or withdraw cash from ${currency.format(current)} (e.g. +2000 or -500):`,
+    ""
+  );
+  if (response === null) return;
+  const delta = Number(response.trim());
+  if (!Number.isFinite(delta) || delta === 0) {
+    showToast("Enter a non-zero amount (e.g. +2000 or -500).");
+    return;
+  }
+  const nextAmount = Math.round((current + delta) * 100) / 100;
+  if (nextAmount < 0) {
+    showToast("Liquid cash in hand cannot go below ₹0.");
+    return;
+  }
+  await persistLiquidCash(nextAmount, `Liquid cash updated to ${currency.format(nextAmount)}.`);
+}
+
 async function handleMigration() {
   const legacy = state.legacy;
   if (!legacy || legacy.invalidCount || !navigator.onLine || state.busy) return;
@@ -697,6 +803,36 @@ async function handleMonthChange(value) {
   await loadBudgetForCurrentView();
 }
 
+async function handleExport(format) {
+  if (!state.user || state.busy) return;
+  const month = monthForFilter();
+  state.busy = true;
+  refreshDisabledState();
+  try {
+    if (state.budgetMonth !== month && navigator.onLine) {
+      const budget = await fetchBudget(state.user.id, month);
+      state.budgetMonth = month;
+      state.budget = budget ? Number(budget.amount) : 50000;
+    }
+    const report = buildMonthlyReport(state.transactions, month, state.budget);
+    const liquidCash = calculateLiquidCash(state.liquidCash, state.transactions);
+    const { exportMonthlyExcel, exportMonthlyPdf } = await import("./export.js");
+    if (format === "pdf") {
+      exportMonthlyPdf(report, { accountEmail: state.user.email || "", liquidCash });
+      showToast(`Exported ${report.shortLabel} spending (PDF).`);
+    } else {
+      await exportMonthlyExcel(report, { accountEmail: state.user.email || "", liquidCash });
+      showToast(`Exported ${report.shortLabel} spending (Excel).`);
+    }
+  } catch (error) {
+    console.error(`AURA ${format.toUpperCase()} export failed.`, error);
+    showToast(`Could not export ${format.toUpperCase()} report. Please try again.`);
+  } finally {
+    state.busy = false;
+    refreshDisabledState();
+  }
+}
+
 async function verifyStoredSession() {
   if (!isSupabaseConfigured) {
     showStartup("Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to your local .env file, then restart the app.");
@@ -733,6 +869,10 @@ function bindEvents() {
   $("transactionForm").addEventListener("submit", handleTransactionSubmit);
   $("transactionList").addEventListener("click", handleDelete);
   $("editBudget").addEventListener("click", handleBudgetEdit);
+  $("editCash").addEventListener("click", handleLiquidCashSet);
+  $("adjustCash").addEventListener("click", handleLiquidCashAdjust);
+  $("exportPdf").addEventListener("click", () => handleExport("pdf"));
+  $("exportExcel").addEventListener("click", () => handleExport("excel"));
   $("importData").addEventListener("click", handleMigration);
   $("retryData").addEventListener("click", () => {
     if (state.user) loadDashboard(state.user);

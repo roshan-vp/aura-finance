@@ -239,7 +239,191 @@
   white-space: nowrap;
 }
 
+.dashboard-stack {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.cash-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.cash-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.cash-balance {
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -.05em;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+
+.cash-balance.is-unset {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.cash-balance.is-negative {
+  color: var(--rose);
+}
+
+.cash-delta {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cash-delta.positive {
+  color: var(--green);
+}
+
+.cash-delta.negative {
+  color: var(--rose);
+}
+
+.controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.controls-bar .filters {
+  margin-bottom: 0;
+}
+
+.export-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(17, 24, 39, .62);
+  backdrop-filter: blur(12px);
+}
+
+.export-month {
+  padding: 0 9px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, .06);
+  border-radius: 9px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, .04);
+  color: #b7c4d6;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: .25s var(--ease);
+}
+
+.export-btn:hover:not(:disabled) {
+  color: #dff7ff;
+  border-color: rgba(56, 189, 248, .34);
+  background: rgba(56, 189, 248, .12);
+}
+
+.export-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
 @media (max-width: 700px) {
+  .dashboard-stack {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.cash-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.cash-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.cash-balance {
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -.05em;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+
+.cash-balance.is-unset {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.cash-balance.is-negative {
+  color: var(--rose);
+}
+
+.cash-delta {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cash-delta.positive {
+  color: var(--green);
+}
+
+.cash-delta.negative {
+  color: var(--rose);
+}
+
+.controls-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .export-controls {
+    justify-content: space-between;
+  }
+
+  .export-month {
+    margin-right: auto;
+  }
+
+  .export-btn {
+    min-height: 36px;
+  }
   .account-controls {
     gap: 7px;
   }

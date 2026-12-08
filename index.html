@@ -264,14 +264,27 @@
         <button id="importData" class="edit-btn" type="button">Review &amp; import</button>
       </div>
       <section id="dashboardContent" hidden>
-      <nav class="filters" aria-label="Filter transactions by date">
-        <button class="filter-btn" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="today">Today</button>
-        <button class="filter-btn" data-filter="week">This Week</button>
-        <button class="filter-btn active" data-filter="month">This Month</button>
-        <button class="filter-btn" data-filter="lastMonth">Last Month</button>
-        <input id="monthPicker" class="month-picker" type="month" aria-label="Choose a month">
-      </nav>
+      <div class="controls-bar">
+        <nav class="filters" aria-label="Filter transactions by date">
+          <button class="filter-btn" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="today">Today</button>
+          <button class="filter-btn" data-filter="week">This Week</button>
+          <button class="filter-btn active" data-filter="month">This Month</button>
+          <button class="filter-btn" data-filter="lastMonth">Last Month</button>
+          <input id="monthPicker" class="month-picker" type="month" aria-label="Choose a month">
+        </nav>
+        <div class="export-controls" role="group" aria-label="Export monthly spending report">
+          <span class="export-month" id="exportMonthLabel"></span>
+          <button id="exportPdf" class="export-btn" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5h5M12 11v6m0 0-2.5-2.5M12 17l2.5-2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>PDF</span>
+          </button>
+          <button id="exportExcel" class="export-btn" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5h5M9 13h6M9 17h6M12 13v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Excel</span>
+          </button>
+        </div>
+      </div>
 
       <section class="summary-grid" aria-label="Period summary">
         <article class="glass summary-card" style="--glow:var(--green)">
@@ -289,12 +302,34 @@
       </section>
 
       <section class="dashboard-grid" aria-label="Spending insights">
-        <article class="glass panel">
-          <div class="panel-heading"><div><div class="panel-title">Monthly budget target</div><div class="panel-subtitle" id="budgetPeriod">A gentle guide for this month</div></div><button id="editBudget" class="edit-btn" type="button">Edit target</button></div>
-          <div class="budget-row"><div class="budget-spent" id="budgetSpent">₹0.00</div><div class="budget-total">of <span id="budgetTarget">₹50,000.00</span></div></div>
-          <div class="progress-track" role="progressbar" aria-label="Budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="budgetProgress"><div class="progress-fill" id="budgetFill"></div></div>
-          <div class="budget-meta"><span id="budgetPercent">0% used</span><strong id="budgetRemaining">₹50,000.00 remaining</strong></div>
-        </article>
+        <div class="dashboard-stack">
+          <article class="glass panel">
+            <div class="panel-heading"><div><div class="panel-title">Monthly budget target</div><div class="panel-subtitle" id="budgetPeriod">A gentle guide for this month</div></div><button id="editBudget" class="edit-btn" type="button">Edit target</button></div>
+            <div class="budget-row"><div class="budget-spent" id="budgetSpent">₹0.00</div><div class="budget-total">of <span id="budgetTarget">₹50,000.00</span></div></div>
+            <div class="progress-track" role="progressbar" aria-label="Budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="budgetProgress"><div class="progress-fill" id="budgetFill"></div></div>
+            <div class="budget-meta"><span id="budgetPercent">0% used</span><strong id="budgetRemaining">₹50,000.00 remaining</strong></div>
+          </article>
+          <article class="glass panel">
+            <div class="panel-heading">
+              <div>
+                <div class="panel-title">Liquid cash in hand</div>
+                <div class="panel-subtitle" id="liquidCashSubtitle">Physical cash on hand · auto-updates with Cash entries</div>
+              </div>
+              <div class="cash-actions">
+                <button id="adjustCash" class="edit-btn" type="button" title="Add or withdraw cash (e.g. +2000 or -500)" aria-label="Adjust liquid cash in hand">+ / −</button>
+                <button id="editCash" class="edit-btn" type="button">Set cash</button>
+              </div>
+            </div>
+            <div class="cash-row">
+              <div class="cash-balance" id="liquidCashValue">Not set</div>
+              <div class="cash-delta" id="liquidCashDelta"></div>
+            </div>
+            <div class="budget-meta">
+              <span id="liquidCashFlow">No cash activity in this period</span>
+              <strong id="liquidCashUpdated">Set cash to start tracking</strong>
+            </div>
+          </article>
+        </div>
         <article class="glass panel">
           <div class="panel-heading"><div><div class="panel-title">Where it goes</div><div class="panel-subtitle">Expense distribution by category</div></div></div>
           <div id="distributionTotal" class="distribution-total"></div>
