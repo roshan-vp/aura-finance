@@ -1,12 +1,10 @@
-const CACHE_NAME = "kanso-app-shell-v2";
+const CACHE_NAME = "kanso-app-shell-v3";
 const STATIC_FILES = [
   "/manifest.webmanifest",
   "/icons/kanso.svg",
   "/icons/aura-180.png",
   "/icons/aura-192.png",
-  "/icons/aura-512.png",
-  "/images/kanso-hero.jpg",
-  "/images/kanso-bloom.jpg"
+  "/icons/aura-512.png"
 ];
 
 self.addEventListener("install", (event) => {

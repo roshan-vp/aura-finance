@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#211b3a">
+  <meta name="theme-color" content="#4da6e6">
   <meta name="description" content="Kanso — a calm, private personal finance tracker.">
   <title>Kanso — Personal Finance</title>
   <link rel="manifest" href="/manifest.webmanifest">
@@ -17,27 +17,23 @@
   <style>
     :root {
       color-scheme: light;
-      --backdrop: #d9dce9;
-      --bg: #f4f3f7;
+      --backdrop: #a9becb;
+      --bg: #ffffff;
       --surface: #ffffff;
-      --surface-muted: #f7f6fb;
-      --lavender-soft: #e4e6f7;
-      --lavender-mid: #cfd3ee;
-      --plum: #211b3a;
-      --plum-deep: #151127;
-      --plum-soft: #312854;
-      --ink: #17132b;
-      --muted: #65607c;
-      --subtle: #8b86a1;
-      --line: rgba(33, 27, 58, .09);
-      --line-strong: rgba(33, 27, 58, .16);
-      --cyan: #5b63d3;
-      --indigo: #6c63ff;
-      --green: #0f8b63;
-      --green-soft: #34d399;
-      --amber: #c97a10;
-      --rose: #cf3658;
-      --rose-soft: #fb7185;
+      --surface-soft: #f3f5f8;
+      --surface-muted: #eef2f6;
+      --sky: #3d9ae0;
+      --sky-deep: #257ec4;
+      --sky-light: #81c6f5;
+      --sky-tint: #ebf5fd;
+      --ink: #111827;
+      --muted: #64748b;
+      --subtle: #94a3b8;
+      --line: rgba(15, 23, 42, .08);
+      --line-strong: rgba(15, 23, 42, .14);
+      --green: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
       --ease: cubic-bezier(.2,.8,.2,1);
       font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       font-synthesis: none;
@@ -48,24 +44,21 @@
       min-width: 320px;
       margin: 0;
       color: var(--ink);
-      background:
-        radial-gradient(circle at 12% 8%, rgba(169, 174, 224, .55), transparent 36rem),
-        radial-gradient(circle at 88% 18%, rgba(137, 146, 194, .45), transparent 34rem),
-        linear-gradient(180deg, #a7b1ca 0%, #d8d8e8 36%, #e8e6f1 100%);
+      background: linear-gradient(180deg, #9eb5c4 0%, #b8cad6 48%, #c9d8e2 100%);
       min-height: 100vh;
-      padding: 28px 20px 44px;
+      padding: 28px 20px 48px;
     }
     button, input, select { font: inherit; }
     button { color: inherit; }
     a { color: inherit; text-decoration: none; }
     .app-shell {
-      width: min(1240px, 100%);
+      width: min(1220px, 100%);
       margin: 0 auto;
-      padding: 24px 36px 52px;
+      padding: 18px 18px 46px;
       background: var(--bg);
-      border: 1px solid rgba(255, 255, 255, .65);
-      border-radius: 28px;
-      box-shadow: 0 30px 90px rgba(24, 19, 48, .14);
+      border: 1px solid rgba(255, 255, 255, .85);
+      border-radius: 26px;
+      box-shadow: 0 28px 80px rgba(15, 23, 42, .14);
     }
   </style>
 </head>
@@ -75,8 +68,8 @@
   <section id="startupView" class="auth-screen" aria-live="polite">
     <div class="glass auth-card">
       <div class="brand auth-brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2c1.4 5.4 4.6 8.6 10 10-5.4 1.4-8.6 4.6-10 10-1.4-5.4-4.6-8.6-10-10 5.4-1.4 8.6-4.6 10-10Z" fill="currentColor"/></svg>
+        <div class="brand-mark sky-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2c1.4 5.4 4.6 8.6 10 10-5.4 1.4-8.6 4.6-10 10-1.4-5.4-4.6-8.6-10-10 5.4-1.4 8.6-4.6 10-10Z" fill="currentColor"/></svg>
         </div>
         <div><div class="brand-name">Kanso</div><div class="brand-caption">Personal finance</div></div>
       </div>
@@ -88,18 +81,18 @@
   <section id="loginView" class="auth-screen" hidden>
     <div class="glass auth-card">
       <div class="brand auth-brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2c1.4 5.4 4.6 8.6 10 10-5.4 1.4-8.6 4.6-10 10-1.4-5.4-4.6-8.6-10-10 5.4-1.4 8.6-4.6 10-10Z" fill="currentColor"/></svg>
+        <div class="brand-mark sky-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2c1.4 5.4 4.6 8.6 10 10-5.4 1.4-8.6 4.6-10 10-1.4-5.4-4.6-8.6-10-10 5.4-1.4 8.6-4.6 10-10Z" fill="currentColor"/></svg>
         </div>
         <div><div class="brand-name">Kanso</div><div class="brand-caption">Personal finance</div></div>
       </div>
-      <div class="eyebrow">Calm personal wealth</div>
+      <div class="eyebrow">Calm personal finance</div>
       <h1>Welcome back</h1>
       <p class="auth-description">Sign in to your private finance space.</p>
       <form id="loginForm">
         <div class="field"><label for="loginEmail">Email</label><input id="loginEmail" class="control" type="email" autocomplete="username" required></div>
         <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" class="control" type="password" autocomplete="current-password" required></div>
-        <button id="loginButton" class="pill-btn primary full-btn" type="submit">Sign in</button>
+        <button id="loginButton" class="pill-btn dark full-btn" type="submit">Sign in</button>
       </form>
       <button id="forgotPassword" class="text-button" type="button">Send password reset link</button>
       <p id="authMessage" class="auth-message" role="alert" hidden></p>
@@ -109,8 +102,8 @@
   <section id="recoveryView" class="auth-screen" hidden>
     <div class="glass auth-card">
       <div class="brand auth-brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2c1.4 5.4 4.6 8.6 10 10-5.4 1.4-8.6 4.6-10 10-1.4-5.4-4.6-8.6-10-10 5.4-1.4 8.6-4.6 10-10Z" fill="currentColor"/></svg>
+        <div class="brand-mark sky-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2c1.4 5.4 4.6 8.6 10 10-5.4 1.4-8.6 4.6-10 10-1.4-5.4-4.6-8.6-10-10 5.4-1.4 8.6-4.6 10-10Z" fill="currentColor"/></svg>
         </div>
         <div><div class="brand-name">Kanso</div><div class="brand-caption">Personal finance</div></div>
       </div>
@@ -118,72 +111,77 @@
       <p class="auth-description">Set a new password for your Kanso account.</p>
       <form id="recoveryForm">
         <div class="field"><label for="newPassword">New password</label><input id="newPassword" class="control" type="password" autocomplete="new-password" minlength="8" required></div>
-        <button id="recoveryButton" class="pill-btn primary full-btn" type="submit">Update password</button>
+        <button id="recoveryButton" class="pill-btn dark full-btn" type="submit">Update password</button>
       </form>
       <p id="recoveryMessage" class="auth-message" role="alert" hidden></p>
     </div>
   </section>
 
   <div class="app-shell" id="appShell" hidden>
-    <header class="topbar">
-      <div class="brand" aria-label="Kanso personal finance">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2c1.4 5.4 4.6 8.6 10 10-5.4 1.4-8.6 4.6-10 10-1.4-5.4-4.6-8.6-10-10 5.4-1.4 8.6-4.6 10-10Z" fill="currentColor"/></svg>
-        </div>
-        <div class="brand-name">Kanso</div>
-      </div>
-      <nav class="top-nav" aria-label="Dashboard sections">
-        <a href="#overviewSection">Overview</a>
-        <a href="#insightsSection">Budget &amp; Cash</a>
-        <a href="#distributionSection">Categories</a>
-        <a href="#transactionsSection">Transactions</a>
-      </nav>
-      <div class="account-controls">
-        <span class="account-email" id="accountEmail"></span>
-        <button id="logoutButton" class="pill-btn primary compact" type="button">Sign out</button>
-      </div>
-    </header>
-
-    <main>
-      <section class="hero-banner" aria-label="Kanso highlight">
-        <div class="hero-content">
-          <div class="hero-emblem" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2c1.4 5.4 4.6 8.6 10 10-5.4 1.4-8.6 4.6-10 10-1.4-5.4-4.6-8.6-10-10 5.4-1.4 8.6-4.6 10-10Z" fill="currentColor"/></svg>
+    <section class="hero-stage" aria-label="Kanso workspace header and summary">
+      <header class="topbar">
+        <div class="brand" aria-label="Kanso personal finance">
+          <div class="brand-mark hero-mark" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2c1.4 5.4 4.6 8.6 10 10-5.4 1.4-8.6 4.6-10 10-1.4-5.4-4.6-8.6-10-10 5.4-1.4 8.6-4.6 10-10Z" fill="currentColor"/></svg>
           </div>
-          <h1 class="hero-title">Where Clarity Grows</h1>
-          <p class="hero-copy">A calm personal ledger built for intentional spending, liquid cash visibility, and effortless monthly reports.</p>
-          <div class="hero-actions">
-            <button id="heroQuickAdd" class="pill-btn primary" type="button">Log transaction</button>
-            <span class="hero-date-pill">Today · <strong id="todayText"></strong></span>
-          </div>
+          <div class="brand-name light-text">Kanso</div>
         </div>
-      </section>
+        <nav class="top-nav" aria-label="Dashboard sections">
+          <a href="#overviewSection">Overview</a>
+          <a href="#insightsSection">Budget &amp; Cash</a>
+          <a href="#distributionSection">Categories</a>
+          <a href="#transactionsSection">Transactions</a>
+        </nav>
+        <div class="account-controls">
+          <span class="account-email light-muted" id="accountEmail"></span>
+          <button id="logoutButton" class="pill-btn white compact" type="button">Sign out</button>
+        </div>
+      </header>
 
+      <div class="hero-center">
+        <span class="hero-badge">TODAY · <strong id="todayText"></strong></span>
+        <h1 class="hero-title">Where clarity<br>grows</h1>
+        <p class="hero-copy">Track monthly spending, monitor liquid cash in hand, and export crisp PDF or Excel reports in seconds.</p>
+        <div class="hero-cta-bar">
+          <span class="hero-cta-hint">Ready to record a new entry?</span>
+          <button id="heroQuickAdd" class="pill-btn white compact" type="button">Log transaction</button>
+        </div>
+      </div>
+
+      <div class="hero-glass-dock" aria-label="Period summary">
+        <article class="hero-tile">
+          <div class="hero-tile-value" id="incomeTotal">₹0.00</div>
+          <div class="hero-tile-label" id="incomeLabel">This Month Income</div>
+        </article>
+        <article class="hero-tile">
+          <div class="hero-tile-value" id="spentTotal">₹0.00</div>
+          <div class="hero-tile-label" id="spentLabel">This Month Spent</div>
+        </article>
+        <article class="hero-tile">
+          <div class="hero-tile-value" id="netTotal">₹0.00</div>
+          <div class="hero-tile-label" id="netLabel">This Month Net Cash Flow</div>
+        </article>
+        <article class="hero-tile">
+          <div class="hero-tile-value" id="averageSpend">₹0.00</div>
+          <div class="hero-tile-label" id="averageLabel">Daily Average Spend</div>
+          <div class="hero-tile-foot" id="averageFoot">Based on 0 days</div>
+        </article>
+      </div>
+    </section>
+
+    <main class="page-body">
       <div id="dataLoading" class="glass state-card" role="status">Loading your financial data…</div>
       <div id="dataError" class="state-card error-state" role="alert" hidden><span id="dataErrorText"></span><button id="retryData" class="edit-btn" type="button">Retry</button></div>
       <div id="migrationNotice" class="glass migration-notice" hidden>
         <div><strong>Import your saved data?</strong><p id="migrationDescription"></p></div>
-        <button id="importData" class="pill-btn primary compact" type="button">Review &amp; import</button>
+        <button id="importData" class="pill-btn dark compact" type="button">Review &amp; import</button>
       </div>
 
       <section id="dashboardContent" hidden>
-        <section id="overviewSection" class="editorial-intro" aria-labelledby="page-title">
-          <div class="editorial-left">
-            <h2 id="page-title" class="editorial-heading">Financial overview</h2>
-            <div class="editorial-exports" role="group" aria-label="Export monthly spending report">
-              <button id="exportPdf" class="pill-btn primary compact" type="button">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5h5M12 11v6m0 0-2.5-2.5M12 17l2.5-2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>Export PDF</span>
-              </button>
-              <button id="exportExcel" class="pill-btn subtle compact" type="button">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5h5M9 13h6M9 17h6M12 13v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-                <span>Export Excel</span>
-              </button>
-              <span class="export-month" id="exportMonthLabel"></span>
-            </div>
-          </div>
-          <div class="editorial-right">
-            <p class="subheading">A little more clarity, every day. Filter any period below to inspect your cash flow, budget pace, and spending mix.</p>
+        <section id="overviewSection" class="centered-overview" aria-labelledby="page-title">
+          <h2 id="page-title" class="section-heading">Designed for<br>your financial clarity.</h2>
+          <p class="subheading">Filter any date range to inspect your monthly budget, liquid cash, and category breakdown.</p>
+          <div class="overview-controls">
             <nav class="filters" aria-label="Filter transactions by date">
               <button class="filter-btn" data-filter="all">All</button>
               <button class="filter-btn" data-filter="today">Today</button>
@@ -192,19 +190,30 @@
               <button class="filter-btn" data-filter="lastMonth">Last Month</button>
               <input id="monthPicker" class="month-picker" type="month" aria-label="Choose a month">
             </nav>
+            <div class="export-bar" role="group" aria-label="Export monthly spending report">
+              <span class="export-month" id="exportMonthLabel"></span>
+              <button id="exportPdf" class="pill-btn dark compact" type="button">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5h5M12 11v6m0 0-2.5-2.5M12 17l2.5-2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Export PDF</span>
+              </button>
+              <button id="exportExcel" class="pill-btn subtle compact" type="button">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5h5M9 13h6M9 17h6M12 13v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span>Export Excel</span>
+              </button>
+            </div>
           </div>
         </section>
 
-        <section id="insightsSection" class="bento-grid" aria-label="Budget, liquid cash, and cash flow">
-          <article class="bento-card bento-lavender">
-            <div class="bento-top">
-              <div>
-                <h3 class="bento-title">Monthly budget target</h3>
-                <p class="bento-sub" id="budgetPeriod">A gentle guide for this month</p>
+        <section id="insightsSection" class="feature-grid" aria-label="Budget and liquid cash">
+          <article class="feature-card">
+            <div class="feature-inner">
+              <div class="panel-heading">
+                <div>
+                  <span class="feature-tag">Monthly Pace</span>
+                  <h3 class="panel-title">Monthly budget target</h3>
+                </div>
+                <button id="editBudget" class="edit-btn" type="button">Edit target</button>
               </div>
-              <button id="editBudget" class="edit-btn light-pill" type="button">Edit target</button>
-            </div>
-            <div class="bento-bottom">
               <div class="budget-row">
                 <div class="budget-spent" id="budgetSpent">₹0.00</div>
                 <div class="budget-total">of <span id="budgetTarget">₹50,000.00</span></div>
@@ -212,110 +221,99 @@
               <div class="progress-track" role="progressbar" aria-label="Budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="budgetProgress"><div class="progress-fill" id="budgetFill"></div></div>
               <div class="budget-meta"><span id="budgetPercent">0% used</span><strong id="budgetRemaining">₹50,000.00 remaining</strong></div>
             </div>
+            <div class="feature-foot">
+              <div class="feature-foot-title">Budget Guardrail</div>
+              <div class="feature-foot-sub" id="budgetPeriod">A gentle guide for this month</div>
+            </div>
           </article>
 
-          <article class="bento-card bento-plum">
-            <div class="bento-top">
-              <div>
-                <h3 class="bento-title">Always liquid,<br>cash in hand</h3>
-                <p class="bento-sub" id="liquidCashSubtitle">Auto-updates with Cash entries</p>
+          <article class="feature-card">
+            <div class="feature-inner">
+              <div class="panel-heading">
+                <div>
+                  <span class="feature-tag sky">Live Balance</span>
+                  <h3 class="panel-title">Liquid cash in hand</h3>
+                </div>
+                <div class="cash-actions">
+                  <button id="adjustCash" class="edit-btn" type="button" title="Add or withdraw cash (e.g. +2000 or -500)" aria-label="Adjust liquid cash in hand">+ / −</button>
+                  <button id="editCash" class="edit-btn" type="button">Set cash</button>
+                </div>
               </div>
-              <div class="cash-actions">
-                <button id="adjustCash" class="edit-btn dark-pill" type="button" title="Add or withdraw cash (e.g. +2000 or -500)" aria-label="Adjust liquid cash in hand">+ / −</button>
-                <button id="editCash" class="edit-btn dark-pill" type="button">Set cash</button>
-              </div>
-            </div>
-            <div class="bento-bottom">
               <div class="cash-row">
                 <div class="cash-balance" id="liquidCashValue">Not set</div>
                 <div class="cash-delta" id="liquidCashDelta"></div>
               </div>
-              <div class="plum-meta"><span id="liquidCashFlow">No cash activity in this period</span><strong id="liquidCashUpdated">Set cash to start</strong></div>
-            </div>
-          </article>
-
-          <article class="bento-card bento-plum">
-            <div class="bento-top">
-              <div>
-                <h3 class="bento-title" id="netLabel">Net cash flow<br>&amp; daily pace</h3>
-                <p class="bento-sub" id="averageLabel">Daily average spend</p>
+              <div class="budget-meta">
+                <span id="liquidCashFlow">No cash activity in this period</span>
+                <strong id="liquidCashUpdated">Set cash to start</strong>
               </div>
             </div>
-            <div class="bento-bottom">
-              <div class="plum-metric" id="netTotal">₹0.00</div>
-              <div class="plum-submetric">Daily avg <strong id="averageSpend">₹0.00</strong></div>
-              <div class="plum-meta"><span id="averageFoot">Based on 0 days</span><strong>Income minus spending</strong></div>
+            <div class="feature-foot">
+              <div class="feature-foot-title">Cash Visibility</div>
+              <div class="feature-foot-sub" id="liquidCashSubtitle">Physical cash on hand · auto-updates with Cash entries</div>
             </div>
           </article>
         </section>
 
-        <section class="metrics-strip" aria-label="Period income and spending">
-          <div class="strip-caption">Period summary across all accounts and payment modes.</div>
-          <div class="strip-items">
-            <div class="strip-item">
-              <span class="strip-label" id="incomeLabel">This Month Income</span>
-              <strong class="strip-value income" id="incomeTotal">₹0.00</strong>
+        <section id="distributionSection" class="feature-card distribution-shell" aria-label="Spending distribution">
+          <div class="feature-inner">
+            <div class="panel-heading">
+              <div><span class="feature-tag">Breakdown</span><h3 class="panel-title">Where it goes</h3><div class="panel-subtitle">Expense distribution by category</div></div>
             </div>
-            <div class="strip-item">
-              <span class="strip-label" id="spentLabel">This Month Spent</span>
-              <strong class="strip-value expense" id="spentTotal">₹0.00</strong>
-            </div>
+            <div id="distributionTotal" class="distribution-total"></div>
+            <div id="distributionBar" class="distribution-bar" role="img" aria-label="No expenses in this period"></div>
+            <div id="distributionLegend" class="legend"></div>
+            <div id="distributionRings" class="distribution-rings" aria-label="Expense share by category"></div>
+            <p id="distributionEmpty" class="empty-insight">No expenses in this period yet.</p>
           </div>
-        </section>
-
-        <section id="distributionSection" class="glass panel distribution-panel" aria-label="Spending distribution">
-          <div class="panel-heading">
-            <div><div class="eyebrow">Where it goes</div><h3 class="panel-title">Expense distribution by category</h3></div>
-          </div>
-          <div id="distributionTotal" class="distribution-total"></div>
-          <div id="distributionBar" class="distribution-bar" role="img" aria-label="No expenses in this period"></div>
-          <div id="distributionLegend" class="legend"></div>
-          <div id="distributionRings" class="distribution-rings" aria-label="Expense share by category"></div>
-          <p id="distributionEmpty" class="empty-insight">No expenses in this period yet.</p>
         </section>
 
         <section id="transactionsSection" class="main-grid">
-          <article class="glass entry-panel">
-            <div class="panel-heading">
-              <div>
-                <div class="eyebrow">Kanso in Action</div>
-                <h3 class="panel-title">Add a transaction</h3>
-                <div class="panel-subtitle">Keep the little things in view.</div>
+          <article class="feature-card">
+            <div class="feature-inner entry-panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="feature-tag sky">Quick Entry</span>
+                  <h3 class="panel-title">Add a transaction</h3>
+                  <div class="panel-subtitle">Keep the little things in view.</div>
+                </div>
               </div>
-            </div>
-            <div class="mode-toggle" role="group" aria-label="Transaction type">
-              <button type="button" class="mode-btn active" data-mode="expense" aria-pressed="true">Expense <span aria-hidden="true">−</span></button>
-              <button type="button" class="mode-btn" data-mode="income" aria-pressed="false">Income <span aria-hidden="true">+</span></button>
-            </div>
-            <form id="transactionForm" novalidate>
-              <div class="form-grid">
-                <div class="field full"><label for="description">Description</label><input id="description" class="control" type="text" maxlength="80" placeholder="What was it for?" required autocomplete="off"></div>
-                <div class="field"><label for="amount">Amount (₹)</label><input id="amount" class="control" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></div>
-                <div class="field"><label for="category">Category</label><select id="category" class="control"></select></div>
-                <div class="field"><label for="payment">Payment mode</label><select id="payment" class="control">
-                  <option>UPI/GPay</option><option>Credit Card</option><option>Debit Card</option><option>Net Banking</option><option>Cash</option>
-                </select></div>
-                <div class="field"><label for="date">Date</label><input id="date" class="control" type="date" required></div>
+              <div class="mode-toggle" role="group" aria-label="Transaction type">
+                <button type="button" class="mode-btn active" data-mode="expense" aria-pressed="true">Expense <span aria-hidden="true">−</span></button>
+                <button type="button" class="mode-btn" data-mode="income" aria-pressed="false">Income <span aria-hidden="true">+</span></button>
               </div>
-              <button id="submitBtn" class="submit-btn expense" type="submit">Add expense</button>
-            </form>
-            <div class="quick-add"><div class="quick-title">Quick add · UPI · today</div><div class="chips">
-              <button class="quick-chip" type="button" data-description="Chai" data-amount="50" data-category="Food &amp; Dining">+ ₹50 Chai</button>
-              <button class="quick-chip" type="button" data-description="Cab" data-amount="150" data-category="Travel &amp; Transport">+ ₹150 Cab</button>
-              <button class="quick-chip" type="button" data-description="Grocery" data-amount="500" data-category="Groceries">+ ₹500 Grocery</button>
-            </div></div>
+              <form id="transactionForm" novalidate>
+                <div class="form-grid">
+                  <div class="field full"><label for="description">Description</label><input id="description" class="control" type="text" maxlength="80" placeholder="What was it for?" required autocomplete="off"></div>
+                  <div class="field"><label for="amount">Amount (₹)</label><input id="amount" class="control" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></div>
+                  <div class="field"><label for="category">Category</label><select id="category" class="control"></select></div>
+                  <div class="field"><label for="payment">Payment mode</label><select id="payment" class="control">
+                    <option>UPI/GPay</option><option>Credit Card</option><option>Debit Card</option><option>Net Banking</option><option>Cash</option>
+                  </select></div>
+                  <div class="field"><label for="date">Date</label><input id="date" class="control" type="date" required></div>
+                </div>
+                <button id="submitBtn" class="submit-btn expense" type="submit">Add expense</button>
+              </form>
+              <div class="quick-add"><div class="quick-title">Quick add · UPI · today</div><div class="chips">
+                <button class="quick-chip" type="button" data-description="Chai" data-amount="50" data-category="Food &amp; Dining">+ ₹50 Chai</button>
+                <button class="quick-chip" type="button" data-description="Cab" data-amount="150" data-category="Travel &amp; Transport">+ ₹150 Cab</button>
+                <button class="quick-chip" type="button" data-description="Grocery" data-amount="500" data-category="Groceries">+ ₹500 Grocery</button>
+              </div></div>
+            </div>
           </article>
 
-          <article class="glass transactions-panel elevated">
-            <div class="panel-heading">
-              <div><h3 class="panel-title">Transactions</h3><div class="panel-subtitle" id="transactionPeriod">Your recent activity</div></div>
-              <span class="count-badge" id="transactionCount">0 entries</span>
+          <article class="feature-card">
+            <div class="feature-inner transactions-panel">
+              <div class="panel-heading">
+                <div><h3 class="panel-title">Transactions</h3><div class="panel-subtitle" id="transactionPeriod">Your recent activity</div></div>
+                <span class="count-badge" id="transactionCount">0 entries</span>
+              </div>
+              <div class="search-wrap">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <input id="search" class="control search-input" type="search" placeholder="Search description, category, payment…" aria-label="Search transactions">
+              </div>
+              <div id="transactionList" class="transaction-list" aria-live="polite"></div>
             </div>
-            <div class="search-wrap">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-              <input id="search" class="control search-input" type="search" placeholder="Search description, category, payment…" aria-label="Search transactions">
-            </div>
-            <div id="transactionList" class="transaction-list" aria-live="polite"></div>
           </article>
         </section>
       </section>

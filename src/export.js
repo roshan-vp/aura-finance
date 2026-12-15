@@ -34,18 +34,18 @@ export function buildExcelSheets(report, { accountEmail = "", generatedDate = ne
   const headerStyle = {
     fontWeight: "bold",
     textColor: "#FFFFFF",
-    backgroundColor: "#211B3A"
+    backgroundColor: "#0F172A"
   };
   const tableHeadStyle = {
     fontWeight: "bold",
-    textColor: "#F5F3FF",
-    backgroundColor: "#2D2550",
-    borderColor: "#43386E",
+    textColor: "#F8FAFC",
+    backgroundColor: "#257EC4",
+    borderColor: "#3D9AE0",
     borderStyle: "thin"
   };
   const labelStyle = {
     fontWeight: "bold",
-    textColor: "#211B3A"
+    textColor: "#0F172A"
   };
   const currencyFormat = "₹#,##0.00";
 
@@ -299,12 +299,12 @@ export function buildPdfDocument(report, { accountEmail = "", generatedDate = ne
   const generatedLabel = dateFormatter.format(generatedDate);
 
   // Header band
-  doc.setFillColor(33, 27, 58);
+  doc.setFillColor(15, 23, 42);
   doc.rect(0, 0, pageWidth, 30, "F");
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(16);
-  doc.setTextColor(214, 217, 248);
+  doc.setTextColor(129, 198, 245);
   doc.text("Kanso", margin, 12.5);
 
   doc.setFont("helvetica", "bold");
@@ -381,7 +381,7 @@ export function buildPdfDocument(report, { accountEmail = "", generatedDate = ne
       startY: cursorY,
       margin: { left: margin, right: margin },
       theme: "grid",
-      headStyles: { fillColor: [33, 27, 58], textColor: [248, 250, 252], fontSize: 8.5, fontStyle: "bold" },
+      headStyles: { fillColor: [37, 126, 196], textColor: [248, 250, 252], fontSize: 8.5, fontStyle: "bold" },
       bodyStyles: { fontSize: 8.5, textColor: [30, 41, 59] },
       footStyles: { fillColor: [241, 245, 249], textColor: [15, 23, 42], fontStyle: "bold", fontSize: 8.5 },
       columnStyles: {
@@ -424,7 +424,7 @@ export function buildPdfDocument(report, { accountEmail = "", generatedDate = ne
       startY: cursorY,
       margin: { left: margin, right: margin },
       theme: "grid",
-      headStyles: { fillColor: [49, 41, 84], textColor: [248, 250, 252], fontSize: 8.5, fontStyle: "bold" },
+      headStyles: { fillColor: [61, 154, 224], textColor: [248, 250, 252], fontSize: 8.5, fontStyle: "bold" },
       bodyStyles: { fontSize: 8.5, textColor: [30, 41, 59] },
       columnStyles: {
         1: { halign: "right", cellWidth: 26 },
@@ -458,7 +458,7 @@ export function buildPdfDocument(report, { accountEmail = "", generatedDate = ne
       startY: cursorY,
       margin: { left: margin, right: margin, bottom: 18 },
       theme: "striped",
-      headStyles: { fillColor: [33, 27, 58], textColor: [248, 250, 252], fontSize: 8, fontStyle: "bold" },
+      headStyles: { fillColor: [15, 23, 42], textColor: [248, 250, 252], fontSize: 8, fontStyle: "bold" },
       bodyStyles: { fontSize: 8, textColor: [30, 41, 59] },
       columnStyles: {
         0: { cellWidth: 24 },

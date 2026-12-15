@@ -189,7 +189,7 @@ function updateSummary(items, details) {
   $("incomeTotal").textContent = currency.format(income);
   $("spentTotal").textContent = currency.format(spent);
   $("netTotal").textContent = currency.format(net);
-  $("netTotal").style.color = net >= 0 ? "#6ee7b7" : "#fda4af";
+  $("netTotal").style.color = net >= 0 ? "#ffffff" : "#ffe4e6";
   $("averageSpend").textContent = currency.format(days ? spent / days : 0);
   $("averageFoot").textContent = `Based on ${days} ${days === 1 ? "day" : "days"}`;
 }
@@ -198,7 +198,7 @@ function updateBudget(items, details) {
   const spent = items.reduce((sum, item) => sum + (item.type === "expense" ? Number(item.amount) : 0), 0);
   const percent = spent / state.budget * 100;
   const clampedPercent = Math.min(100, percent);
-  const color = percent >= 90 ? "var(--rose)" : percent >= 75 ? "var(--amber)" : "var(--plum)";
+  const color = percent >= 90 ? "var(--rose)" : percent >= 75 ? "var(--amber)" : "var(--sky)";
   $("budgetSpent").textContent = currency.format(spent);
   $("budgetTarget").textContent = currency.format(state.budget);
   $("budgetFill").style.width = `${clampedPercent}%`;
