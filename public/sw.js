@@ -1,17 +1,19 @@
-const CACHE_NAME = "aura-app-shell-v1";
+const CACHE_NAME = "kanso-app-shell-v2";
 const STATIC_FILES = [
   "/manifest.webmanifest",
-  "/icons/aura.svg",
+  "/icons/kanso.svg",
   "/icons/aura-180.png",
   "/icons/aura-192.png",
-  "/icons/aura-512.png"
+  "/icons/aura-512.png",
+  "/images/kanso-hero.jpg",
+  "/images/kanso-bloom.jpg"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     const response = await fetch("/index.html", { cache: "reload" });
-    if (!response.ok) throw new Error("Unable to cache the AURA app shell.");
+    if (!response.ok) throw new Error("Unable to cache the Kanso app shell.");
     const html = await response.clone().text();
     const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)]
       .map((match) => new URL(match[1], self.location.origin))
@@ -36,7 +38,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const names = await caches.keys();
     await Promise.all(names
-      .filter((name) => name.startsWith("aura-app-shell-") && name !== CACHE_NAME)
+      .filter((name) => (name.startsWith("aura-app-shell-") || name.startsWith("kanso-app-shell-")) && name !== CACHE_NAME)
       .map((name) => caches.delete(name)));
     await self.clients.claim();
   })());
@@ -57,6 +59,7 @@ self.addEventListener("fetch", (event) => {
 
   const isStaticAsset = url.pathname.startsWith("/assets/") ||
     url.pathname.startsWith("/icons/") ||
+    url.pathname.startsWith("/images/") ||
     url.pathname === "/manifest.webmanifest";
   if (!isStaticAsset) return;
 

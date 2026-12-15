@@ -34,24 +34,24 @@ export function buildExcelSheets(report, { accountEmail = "", generatedDate = ne
   const headerStyle = {
     fontWeight: "bold",
     textColor: "#FFFFFF",
-    backgroundColor: "#0F172A"
+    backgroundColor: "#211B3A"
   };
   const tableHeadStyle = {
     fontWeight: "bold",
-    textColor: "#E2E8F0",
-    backgroundColor: "#1E293B",
-    borderColor: "#334155",
+    textColor: "#F5F3FF",
+    backgroundColor: "#2D2550",
+    borderColor: "#43386E",
     borderStyle: "thin"
   };
   const labelStyle = {
     fontWeight: "bold",
-    textColor: "#0F172A"
+    textColor: "#211B3A"
   };
   const currencyFormat = "₹#,##0.00";
 
   const summaryData = [
     [
-      { value: `AURA — Monthly Spending Report (${report.monthLabel})`, fontSize: 13, ...headerStyle, columnSpan: 4 },
+      { value: `Kanso — Monthly Spending Report (${report.monthLabel})`, fontSize: 13, ...headerStyle, columnSpan: 4 },
       null,
       null,
       null
@@ -259,7 +259,7 @@ export function buildExcelSheets(report, { accountEmail = "", generatedDate = ne
 
 export async function exportMonthlyExcel(report, options = {}) {
   const sheets = buildExcelSheets(report, options);
-  const fileName = `AURA-Monthly-Spending-${report.ym}.xlsx`;
+  const fileName = `Kanso-Monthly-Spending-${report.ym}.xlsx`;
   await writeXlsxFile(sheets, {
     fontFamily: "Calibri",
     fontSize: 11
@@ -299,18 +299,18 @@ export function buildPdfDocument(report, { accountEmail = "", generatedDate = ne
   const generatedLabel = dateFormatter.format(generatedDate);
 
   // Header band
-  doc.setFillColor(11, 15, 25);
+  doc.setFillColor(33, 27, 58);
   doc.rect(0, 0, pageWidth, 30, "F");
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(16);
-  doc.setTextColor(56, 189, 248);
-  doc.text("AURA", margin, 12.5);
+  doc.setTextColor(214, 217, 248);
+  doc.text("Kanso", margin, 12.5);
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(13);
-  doc.setTextColor(241, 245, 249);
-  doc.text("Monthly Spending Report", margin + 21, 12.5);
+  doc.setTextColor(245, 244, 250);
+  doc.text("Monthly Spending Report", margin + 23, 12.5);
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9.5);
@@ -381,7 +381,7 @@ export function buildPdfDocument(report, { accountEmail = "", generatedDate = ne
       startY: cursorY,
       margin: { left: margin, right: margin },
       theme: "grid",
-      headStyles: { fillColor: [15, 23, 42], textColor: [248, 250, 252], fontSize: 8.5, fontStyle: "bold" },
+      headStyles: { fillColor: [33, 27, 58], textColor: [248, 250, 252], fontSize: 8.5, fontStyle: "bold" },
       bodyStyles: { fontSize: 8.5, textColor: [30, 41, 59] },
       footStyles: { fillColor: [241, 245, 249], textColor: [15, 23, 42], fontStyle: "bold", fontSize: 8.5 },
       columnStyles: {
@@ -424,7 +424,7 @@ export function buildPdfDocument(report, { accountEmail = "", generatedDate = ne
       startY: cursorY,
       margin: { left: margin, right: margin },
       theme: "grid",
-      headStyles: { fillColor: [30, 41, 59], textColor: [248, 250, 252], fontSize: 8.5, fontStyle: "bold" },
+      headStyles: { fillColor: [49, 41, 84], textColor: [248, 250, 252], fontSize: 8.5, fontStyle: "bold" },
       bodyStyles: { fontSize: 8.5, textColor: [30, 41, 59] },
       columnStyles: {
         1: { halign: "right", cellWidth: 26 },
@@ -458,7 +458,7 @@ export function buildPdfDocument(report, { accountEmail = "", generatedDate = ne
       startY: cursorY,
       margin: { left: margin, right: margin, bottom: 18 },
       theme: "striped",
-      headStyles: { fillColor: [15, 23, 42], textColor: [248, 250, 252], fontSize: 8, fontStyle: "bold" },
+      headStyles: { fillColor: [33, 27, 58], textColor: [248, 250, 252], fontSize: 8, fontStyle: "bold" },
       bodyStyles: { fontSize: 8, textColor: [30, 41, 59] },
       columnStyles: {
         0: { cellWidth: 24 },
@@ -500,7 +500,7 @@ export function buildPdfDocument(report, { accountEmail = "", generatedDate = ne
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
     doc.setTextColor(148, 163, 184);
-    doc.text(`AURA Personal Finance  |  ${report.monthLabel}`, margin, pageHeight - 8);
+    doc.text(`Kanso Personal Finance  |  ${report.monthLabel}`, margin, pageHeight - 8);
     doc.text(`Page ${page} of ${totalPages}`, pageWidth - margin, pageHeight - 8, { align: "right" });
   }
 
@@ -509,7 +509,7 @@ export function buildPdfDocument(report, { accountEmail = "", generatedDate = ne
 
 export function exportMonthlyPdf(report, options = {}) {
   const doc = buildPdfDocument(report, options);
-  const fileName = `AURA-Monthly-Spending-${report.ym}.pdf`;
+  const fileName = `Kanso-Monthly-Spending-${report.ym}.pdf`;
   doc.save(fileName);
   return fileName;
 }

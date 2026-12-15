@@ -189,7 +189,7 @@ function updateSummary(items, details) {
   $("incomeTotal").textContent = currency.format(income);
   $("spentTotal").textContent = currency.format(spent);
   $("netTotal").textContent = currency.format(net);
-  $("netTotal").style.color = net >= 0 ? "var(--green)" : "var(--rose)";
+  $("netTotal").style.color = net >= 0 ? "#6ee7b7" : "#fda4af";
   $("averageSpend").textContent = currency.format(days ? spent / days : 0);
   $("averageFoot").textContent = `Based on ${days} ${days === 1 ? "day" : "days"}`;
 }
@@ -198,7 +198,7 @@ function updateBudget(items, details) {
   const spent = items.reduce((sum, item) => sum + (item.type === "expense" ? Number(item.amount) : 0), 0);
   const percent = spent / state.budget * 100;
   const clampedPercent = Math.min(100, percent);
-  const color = percent >= 90 ? "var(--rose)" : percent >= 75 ? "var(--amber)" : "var(--cyan)";
+  const color = percent >= 90 ? "var(--rose)" : percent >= 75 ? "var(--amber)" : "var(--plum)";
   $("budgetSpent").textContent = currency.format(spent);
   $("budgetTarget").textContent = currency.format(state.budget);
   $("budgetFill").style.width = `${clampedPercent}%`;
@@ -412,13 +412,13 @@ function isExpiredSessionError(error) {
 }
 
 async function handleDataError(error) {
-  console.error("AURA data operation failed.", error);
+  console.error("Kanso data operation failed.", error);
   if (isExpiredSessionError(error)) {
     await supabase.auth.signOut({ scope: "local" });
     showLogin("Your session expired. Sign in again to continue.");
     return;
   }
-  setDataError(error?.message || "AURA could not complete the request. Please retry.");
+  setDataError(error?.message || "Kanso could not complete the request. Please retry.");
 }
 
 function updateMigrationPrompt(legacy, migration) {
@@ -523,12 +523,12 @@ function refreshDisabledState() {
   });
   $("connectionNotice").hidden = !offline;
   $("connectionNotice").textContent = offline
-    ? "You’re offline. AURA will not save changes until the database connection returns."
+    ? "You’re offline. Kanso will not save changes until the database connection returns."
     : "";
 }
 
 function showAuthError(error) {
-  console.error("AURA authentication request failed.", error);
+  console.error("Kanso authentication request failed.", error);
   $("authMessage").textContent = error?.message || "Sign-in failed. Check your connection and try again.";
   $("authMessage").hidden = false;
 }
@@ -596,7 +596,7 @@ async function handlePasswordRecovery(event) {
     await loadDashboard(data.user);
     showToast("Password updated.");
   } catch (error) {
-    console.error("AURA password update failed.", error);
+    console.error("Kanso password update failed.", error);
     $("recoveryMessage").textContent = error?.message || "Password could not be updated.";
     $("recoveryMessage").hidden = false;
   } finally {
@@ -766,7 +766,7 @@ async function handleMigration() {
   if (!legacy || legacy.invalidCount || !navigator.onLine || state.busy) return;
   const budgetLine = legacy.budget === null ? "" : `\nSaved monthly budget: ${currency.format(legacy.budget)}.`;
   const confirmed = window.confirm(
-    `Import ${legacy.transactions.length} transaction${legacy.transactions.length === 1 ? "" : "s"} into your AURA account?${budgetLine}\n\nYour localStorage data will not be deleted. If a cloud budget already exists for this month, it will be kept.`
+    `Import ${legacy.transactions.length} transaction${legacy.transactions.length === 1 ? "" : "s"} into your Kanso account?${budgetLine}\n\nYour localStorage data will not be deleted. If a cloud budget already exists for this month, it will be kept.`
   );
   if (!confirmed) return;
 
@@ -779,7 +779,7 @@ async function handleMigration() {
     showToast(`${result.transactionsImported} transactions verified.${suffix}`);
     await loadDashboard(state.user);
   } catch (error) {
-    console.error("AURA local data migration failed.", error);
+    console.error("Kanso local data migration failed.", error);
     $("migrationDescription").textContent = `${error?.message || "Import failed."} Local data has not been deleted; you can safely retry.`;
     $("migrationNotice").hidden = false;
   } finally {
@@ -825,7 +825,7 @@ async function handleExport(format) {
       showToast(`Exported ${report.shortLabel} spending (Excel).`);
     }
   } catch (error) {
-    console.error(`AURA ${format.toUpperCase()} export failed.`, error);
+    console.error(`Kanso ${format.toUpperCase()} export failed.`, error);
     showToast(`Could not export ${format.toUpperCase()} report. Please try again.`);
   } finally {
     state.busy = false;
@@ -842,7 +842,7 @@ async function verifyStoredSession() {
     showLogin("Connect to the internet to verify your session and load financial data.");
     return;
   }
-  showStartup("Checking your secure session…", "Connecting to AURA");
+  showStartup("Checking your secure session…", "Connecting to Kanso");
   try {
     const { data, error } = await supabase.auth.getSession();
     if (error) throw error;
@@ -854,7 +854,7 @@ async function verifyStoredSession() {
     if (userError) throw userError;
     await loadDashboard(userData.user);
   } catch (error) {
-    console.error("AURA could not verify the saved session.", error);
+    console.error("Kanso could not verify the saved session.", error);
     showLogin(navigator.onLine
       ? "Your session could not be verified. Sign in again or retry when the connection is stable."
       : "Connect to the internet to verify your session and load financial data.");
@@ -871,6 +871,10 @@ function bindEvents() {
   $("editBudget").addEventListener("click", handleBudgetEdit);
   $("editCash").addEventListener("click", handleLiquidCashSet);
   $("adjustCash").addEventListener("click", handleLiquidCashAdjust);
+  $("heroQuickAdd")?.addEventListener("click", () => {
+    $("transactionsSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.setTimeout(() => $("description")?.focus({ preventScroll: true }), 260);
+  });
   $("exportPdf").addEventListener("click", () => handleExport("pdf"));
   $("exportExcel").addEventListener("click", () => handleExport("excel"));
   $("importData").addEventListener("click", handleMigration);
@@ -912,7 +916,7 @@ function registerServiceWorker() {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("/sw.js", { scope: "/" })
       .catch((error) => {
-        console.error("AURA offline shell registration failed.", error);
+        console.error("Kanso offline shell registration failed.", error);
         showToast("Offline app shell could not be installed.");
       });
   });
@@ -946,6 +950,6 @@ async function start() {
 }
 
 start().catch((error) => {
-  console.error("AURA could not start.", error);
-  showStartup(error?.message || "AURA could not start. Check the configuration and reload.");
+  console.error("Kanso could not start.", error);
+  showStartup(error?.message || "Kanso could not start. Check the configuration and reload.");
 });

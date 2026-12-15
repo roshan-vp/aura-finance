@@ -1,6 +1,6 @@
-# AURA Personal Finance
+# Kanso Personal Finance
 
-AURA is a vanilla JavaScript personal-finance app backed by Supabase. It uses Supabase Auth for sign-in and PostgreSQL with per-user row-level security for financial data.
+Kanso is a vanilla JavaScript personal-finance app backed by Supabase. It uses Supabase Auth for sign-in and PostgreSQL with per-user row-level security for financial data.
 
 ## Local setup
 
@@ -15,18 +15,18 @@ The publishable key is meant to be visible in browser code. Never use a Supabase
 ## Supabase setup
 
 1. Run [`supabase/migrations/001_initial_schema.sql`](./supabase/migrations/001_initial_schema.sql) and [`supabase/migrations/002_liquid_cash.sql`](./supabase/migrations/002_liquid_cash.sql) in the Supabase SQL Editor.
-2. Create your personal user from the Supabase dashboard; AURA does not expose a sign-up flow.
+2. Create your personal user from the Supabase dashboard; Kanso does not expose a sign-up flow.
 3. Disable public sign-ups in Supabase Auth settings. Hiding sign-up in the UI is not a substitute for this server-side setting.
 4. Set the Supabase Auth site URL and allowed redirect URLs for local development and your deployed Pages URL. Password recovery redirects to the current app origin.
 5. Confirm RLS is enabled on all three public tables and test with the authenticated user.
 
-Supabase Auth manages its own persistent browser session. AURA does not write transactions or budget data to localStorage after migration.
+Supabase Auth manages its own persistent browser session. Kanso does not write transactions or budget data to localStorage after migration.
 
 ## Local data migration
 
-After you sign in, AURA checks the legacy keys `aura.transactions.v1` and `aura.monthlyBudget.v1` in that browser. It shows a confirmation with the import counts before sending data to your account. The original localStorage values are not deleted.
+After you sign in, Kanso checks the legacy keys `aura.transactions.v1` and `aura.monthlyBudget.v1` in that browser. It shows a confirmation with the import counts before sending data to your account. The original localStorage values are not deleted.
 
-Imported transactions use their legacy IDs to make retries idempotent. If the current-month cloud budget already exists, AURA keeps it and reports that the local budget was skipped. Invalid local transactions block the import rather than being silently discarded.
+Imported transactions use their legacy IDs to make retries idempotent. If the current-month cloud budget already exists, Kanso keeps it and reports that the local budget was skipped. Invalid local transactions block the import rather than being silently discarded.
 
 ## Build and Cloudflare Pages
 

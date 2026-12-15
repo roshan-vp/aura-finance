@@ -1,12 +1,12 @@
 {
-  "name": "AURA Personal Finance",
-  "short_name": "AURA",
-  "description": "A private personal finance tracker.",
+  "name": "Kanso Personal Finance",
+  "short_name": "Kanso",
+  "description": "A calm, private personal finance tracker.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0b0f19",
-  "theme_color": "#0b0f19",
+  "background_color": "#f4f3f8",
+  "theme_color": "#211b3a",
   "icons": [
     {
       "src": "/icons/aura-192.png",
