@@ -104,6 +104,7 @@
 
 /* Cards & controls */
 .glass {
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 22px;
@@ -116,6 +117,8 @@
 
 .control {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   color: var(--ink);
   background: var(--surface-muted);
   border: 1px solid var(--line-strong);
@@ -406,10 +409,15 @@ label {
 /* Editorial Overview & Filters */
 .editorial-intro {
   display: grid;
-  grid-template-columns: minmax(260px, .9fr) minmax(0, 1.3fr);
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr);
   gap: 24px 36px;
   align-items: start;
   margin-bottom: 26px;
+}
+
+.editorial-left,
+.editorial-right {
+  min-width: 0;
 }
 
 .editorial-heading {
@@ -444,14 +452,14 @@ label {
 .filters {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 4px;
   padding: 5px;
-  width: max-content;
+  width: fit-content;
   max-width: 100%;
   border: 1px solid var(--line);
   background: var(--surface);
-  border-radius: 999px;
-  overflow: auto;
+  border-radius: 20px;
 }
 
 .filter-btn {
@@ -478,7 +486,9 @@ label {
 }
 
 .month-picker {
-  width: 130px;
+  width: 136px;
+  min-width: 0;
+  max-width: 100%;
   padding: 7px 10px;
   color: var(--ink);
   background: var(--surface-muted);
@@ -505,6 +515,7 @@ label {
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
+  min-width: 0;
   min-height: 224px;
   padding: 22px 24px;
   border-radius: 22px;
@@ -920,7 +931,7 @@ label {
 /* Main Ledger Section (mirrors lower Use cases / Business split) */
 .main-grid {
   display: grid;
-  grid-template-columns: minmax(290px, .86fr) minmax(0, 1.45fr);
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.45fr);
   gap: 18px;
   align-items: start;
 }
@@ -1276,6 +1287,7 @@ label {
     border-radius: 0;
     border: 0;
     box-shadow: none;
+    overflow-x: clip;
   }
 
   .connection-notice {
@@ -1301,16 +1313,31 @@ label {
   .filters {
     width: 100%;
     border-radius: 16px;
-    scrollbar-width: none;
+    gap: 5px;
+    padding: 6px;
   }
 
-  .filters::-webkit-scrollbar {
-    display: none;
+  .filter-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 8px 10px;
   }
 
   .month-picker {
-    width: 120px;
-    flex: 0 0 120px;
+    flex: 1 1 132px;
+    width: auto;
+    min-width: 120px;
+  }
+
+  .budget-meta,
+  .plum-meta,
+  .cash-row {
+    flex-wrap: wrap;
+  }
+
+  .transaction-meta {
+    flex-wrap: wrap;
+    white-space: normal;
   }
 
   .metrics-strip {
@@ -1352,19 +1379,18 @@ label {
   }
 }
 
-@media (max-width: 390px) {
+@media (max-width: 440px) {
   .app-shell {
     padding: 16px 12px 32px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
   }
 
   .panel,
   .entry-panel,
   .transactions-panel {
     padding: 18px;
-  }
-
-  .transaction-meta {
-    flex-wrap: wrap;
-    white-space: normal;
   }
 }
